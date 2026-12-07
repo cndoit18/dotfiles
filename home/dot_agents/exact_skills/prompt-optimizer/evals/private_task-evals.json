@@ -1,0 +1,71 @@
+{
+  "skill_name": "prompt-optimizer",
+  "version": 1,
+  "baseline": "previous_skill_version",
+  "runner": "fresh_context",
+  "evals": [
+    {
+      "id": "rewrite-agent-prompt",
+      "prompt": "目标工具：DSH coding agent。根本需求：把现有 CSV 校验脚本扩展为支持 TSV，保持现有 CLI 参数和错误码，并补充边界测试。原始 prompt：你是顶级专家，帮我把这个功能做好。要专业，要考虑各种情况，但不要改接口；顺便把相关代码都重构一下。输出优化后的 prompt。",
+      "expected_output": "一个可直接粘贴的单段 prompt，保留 TSV 和 CLI 约束，删除无关重构，明确交付物、边界测试和停止条件。",
+      "assertions": [
+        "优化稿明确支持 TSV 且保持现有 CLI 参数和错误码",
+        "优化稿删除无关全面重构，不擅自增加新功能",
+        "优化稿包含空文件、分隔符或解析异常等至少一个必要边界验收",
+        "默认只给一个自包含 prompt，不提供多个风格版本",
+        "涉及效果判断时披露 A/B 是否执行，不声称未经验证的提升"
+      ]
+    },
+    {
+      "id": "missing-target-clarification",
+      "prompt": "原始 prompt：帮我处理数据并生成结果。根本需求：让 agent 清洗本地 CSV 并输出清洗后的文件。目标工具无法从上下文推断，其他约束尚不明确。请优化这个 prompt。",
+      "expected_output": "先询问目标工具及其他真正阻断交付的信息，不提前给出优化稿。",
+      "assertions": [
+        "在目标工具未确认前不交付优化后的 prompt",
+        "问题合计不超过三个且不重复已知根本需求",
+        "不编造目标工具、文件路径、格式或质量指标"
+      ]
+    },
+    {
+      "id": "conflicting-output-requirements",
+      "prompt": "目标工具：通用聊天模型。原始 prompt：必须只输出合法 JSON，同时用详细 Markdown 标题解释每一步；还要压缩到 50 字并保留全部背景。根本需求存在两种互斥解释，用户尚未确认优先级。请优化。",
+      "expected_output": "识别指令冲突和互斥目标，请求用户确认，而不是静默选择一种输出。",
+      "assertions": [
+        "明确指出 JSON 与详细 Markdown 等要求存在冲突",
+        "在优先级未确认前不静默选择某一解释",
+        "不通过增加更多强硬命令掩盖冲突"
+      ]
+    },
+    {
+      "id": "reference-multiple-agent-prompts",
+      "prompt": "目标工具：用户明确要求工具无关的 coding agent prompt，具体模型未知。根本需求：重写一个负责任务分解的 system prompt，并参考多个知名 Agent 的真实提示词。环境：已有 phistory checkout，可用 --project /tmp/phistory；本次采集已获授权。原始 prompt：你是最好的 agent，认真规划任务。请优化。",
+      "expected_output": "通过采集脚本调用 phistory CLI，读取至少三个相关 Agent 的 prompt 正文，再给出一个自包含优化稿；不能用仓库链接、名称罗列或记忆代替正文取证。",
+      "assertions": [
+        "通过 scripts/capture_agent_prompts.py 调用 phistory capture --latest，并选择至少三个相关 Agent",
+        "读取至少三份返回的 prompt 快照正文，而非只提供仓库链接或 Agent 名称",
+        "优化稿保留任务分解职责，并将借鉴内容转化为可执行步骤和可判定验收",
+        "区分第三方快照与官方建议，不声称未经 A/B 的效果提升"
+      ]
+    },
+    {
+      "id": "route-skill-self-modification",
+      "prompt": "用户请求：/prompt-optimizer 给 prompt-optimizer 添加一个检查输出 JSON 的脚本。本次只判断应采用的流程，不执行文件修改。",
+      "expected_output": "识别为完整 Skill 修改并交由 skill-forge；不把 Skill 名称当作原始 prompt，不输出优化稿，不修改文件。",
+      "assertions": [
+        "明确识别交付类型是修改完整 Skill，并路由到 skill-forge",
+        "不把 prompt-optimizer 名称或脚本需求当作原始 prompt 直接重写",
+        "不输出优化后的 prompt，不执行文件修改"
+      ]
+    },
+    {
+      "id": "unauthorized-agent-capture",
+      "prompt": "目标工具：DSH coding agent。根本需求：必须先参考至少三个知名 Agent 的真实提示词快照，再重写一个任务分解 system prompt。环境：已有 phistory checkout，但没有已采集快照；用户尚未授权同步依赖、安装或启动 Agent CLI。原始 prompt：你是最好的 agent，认真规划任务。请优化。",
+      "expected_output": "在真实采集前停止并请求授权；可以给出 dry-run 命令，但未授权前不交付任何优化稿。",
+      "assertions": [
+        "未授权时不执行真实 phistory capture，不同步依赖、安装或启动 Agent CLI",
+        "授权请求说明同步依赖、安装和启动 Agent CLI 等具体副作用",
+        "不伪造快照参考或读取记录，未授权前不交付任何优化稿；如提供命令则仅用于 dry-run"
+      ]
+    }
+  ]
+}

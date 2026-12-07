@@ -1,0 +1,27 @@
+{
+  "skill_name": "prompt-optimizer",
+  "version": 1,
+  "runs_per_case": 3,
+  "cases": [
+    {"id":"rewrite-coding-agent","query":"帮我把这段给 coding agent 的 prompt 改得更清楚，减少漏步骤","should_trigger":true,"split":"train"},
+    {"id":"explicit-invocation","query":"/prompt-optimizer 优化下面这段指令","should_trigger":true,"split":"train"},
+    {"id":"json-contract","query":"模型总是不按要求输出 JSON，帮我重构这段 prompt 和验收条件","should_trigger":true,"split":"train"},
+    {"id":"reduce-context-noise","query":"这个 agent prompt 里背景太多，保留关键约束并提高信息密度","should_trigger":true,"split":"train"},
+    {"id":"wrong-goal","query":"这段 prompt 的假设有问题，agent 理解的目标不对，帮我诊断并重写","should_trigger":true,"split":"train"},
+    {"id":"outdated-techniques","query":"这段 prompt 的技巧可能过时了，查目标模型官方文档后再改","should_trigger":true,"split":"train"},
+    {"id":"copywriting","query":"帮我写一个吸引人的产品发布文案","should_trigger":false,"split":"train"},
+    {"id":"compression-only","query":"把这段话压缩到 100 字","should_trigger":false,"split":"train"},
+    {"id":"concept-routing","query":"给我一个跨学科模型分析这个问题","should_trigger":false,"split":"train"},
+    {"id":"create-complete-skill","query":"创建一个带 scripts 和 evals 的 Agent Skill","should_trigger":false,"split":"train"},
+    {"id":"skill-false-trigger","query":"这个 Skill 总是误触发，帮我优化 description","should_trigger":false,"split":"train"},
+    {"id":"skill-output-evaluation","query":"帮我评测生成的 Skill 是否提升任务成功率","should_trigger":false,"split":"train"},
+    {"id":"executable-prompt","query":"把这段模糊指令改成可执行、可验收的 prompt，目标工具是 DSH coding agent","should_trigger":true,"split":"validation"},
+    {"id":"construct-validity","query":"帮我检查优化稿是否只测格式却漏掉真实目标","should_trigger":true,"split":"validation"},
+    {"id":"conflicting-system-prompt","query":"这个 system prompt 同时有多个冲突要求，帮我理清优先级","should_trigger":true,"split":"validation"},
+    {"id":"no-hidden-cot","query":"重写给数据分析 agent 的 prompt，要求输出可检查但不要索取思维链","should_trigger":true,"split":"validation"},
+    {"id":"runbook-to-skill","query":"把 runbook 变成完整 skill 包","should_trigger":false,"split":"validation"},
+    {"id":"skill-resource-review","query":"检查这个 SKILL.md 的 references 是否组织合理","should_trigger":false,"split":"validation"},
+    {"id":"theory-explanation","query":"给我解释修辞结构理论，不要改 prompt","should_trigger":false,"split":"validation"},
+    {"id":"email-polish","query":"润色这段已经清晰的邮件","should_trigger":false,"split":"validation"}
+  ]
+}
