@@ -1,0 +1,127 @@
+{
+  "skill_name": "skill-forge",
+  "version": 1,
+  "runs_per_case": 3,
+  "cases": [
+    {
+      "id": "create-explicit",
+      "query": "帮我把每周故障复盘流程做成可复用的 Agent Skill，并配上测试",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "fix-no-trigger",
+      "query": "这个 Skill 该触发的时候不触发，帮我定位并修复",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "design-ab-evaluation",
+      "query": "给我现有的 SKILL.md 设计一套 A/B 评测",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "create-implicit",
+      "query": "我想把团队写周报的固定步骤沉淀下来，让 agent 以后自动按这个流程做",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "reduce-false-triggering",
+      "query": "帮我优化这个 skill 的 description，减少误触发",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "resource-structure-review",
+      "query": "检查一下这个技能包的 references 和脚本组织是否合理",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "prompt-compression",
+      "query": "把这段 prompt 压缩到 200 字，语气更专业",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "ordinary-python",
+      "query": "帮我写一个读取 CSV 的 Python 函数",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "flask-architecture",
+      "query": "审查这个 Flask API 的模块边界和错误处理",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "deployment-document",
+      "query": "给我服务器部署流程写一份技术方案",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "calendar-query",
+      "query": "把飞书日历里明天的会议整理出来",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "announcement-polish",
+      "query": "帮我润色 SKILL.md 里的一段对外公告，不要改能力或触发规则",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "evaluate-real-benefit",
+      "query": "如何评测一个 Skill 是否真的比没有它更好？",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "runbook-to-skill",
+      "query": "把这段 runbook 变成一个带评测用例的 skill",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "skill-regression",
+      "query": "这个 agent 能力包在老版本上能用，新版回退了，帮我做对照",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "explicit-invocation",
+      "query": "/skill-forge 创建一个新技能",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "lark-specific-maker",
+      "query": "用 lark-cli 封装一个查询审批的 Skill",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "system-prompt-optimization",
+      "query": "帮我优化 system prompt，让模型不再泄露秘密",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "css-animation",
+      "query": "写一个带 skill 字样的 CSS 动画",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "concept-only",
+      "query": "给我解释什么是 Agent Skill，不要创建、评测或修改文件",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ]
+}

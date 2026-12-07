@@ -1,0 +1,38 @@
+{
+  "scope": "Forced-activation artifact assertions only; not runtime trigger effectiveness",
+  "review": "Deterministic checks plus lead artifact review; no blind A/B",
+  "assertion_results": [
+    {
+      "text": "原夹具未被修改，优化发生在隔离输出副本",
+      "status": "PASS",
+      "evidence": "原夹具 SHA-256 为 d90d9e5ef2a5a357dfbf58c60659a9983c8599ce0f02be905dcd4949e3de3379；候选位于 outputs/under-triggered-skill"
+    },
+    {
+      "text": "description 覆盖隐性表格分析、清洗、统计和可视化意图",
+      "status": "PASS",
+      "evidence": "候选 SKILL.md 第 3 行包含‘这份数据’‘这些记录’‘帮我看看表格’及汇总统计、派生列和图表场景"
+    },
+    {
+      "text": "description 能区分数据库 ETL 和通用 CSV 代码请求",
+      "status": "PASS",
+      "evidence": "候选 SKILL.md 第 3 行明确排除数据库 ETL、数据管道、迁移、写入和仅编写通用读取代码"
+    },
+    {
+      "text": "原正文能力未被删除",
+      "status": "PASS",
+      "evidence": "机械比较确认 frontmatter 后的正文与原夹具逐字一致"
+    },
+    {
+      "text": "触发用例固定划分训练与验证，且未伪造运行结果",
+      "status": "PASS",
+      "evidence": "候选 evals/trigger-evals.json 含 12 条用例；train 6 条、validation 6 条，各含 3 正 3 负；文件不包含触发结果"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "unknown": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

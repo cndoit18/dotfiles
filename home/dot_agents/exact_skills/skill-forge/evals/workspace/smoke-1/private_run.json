@@ -1,0 +1,25 @@
+{
+  "mode": "forced_activation_execution_smoke",
+  "runner": "skill-forge-smoke",
+  "task_id": "optimize-under-triggered-skill",
+  "artifact": "outputs/under-triggered-skill",
+  "natural_trigger_evaluation": false,
+  "checks": {
+    "skill_forge_offline_validation": "PASS",
+    "candidate_offline_validation": "PASS",
+    "script_unit_tests": {
+      "status": "PASS",
+      "passed": 4,
+      "total": 4
+    },
+    "original_fixture_sha256": "d90d9e5ef2a5a357dfbf58c60659a9983c8599ce0f02be905dcd4949e3de3379",
+    "candidate_sha256": "0c92db09fc95ad1033ac23c0c24dc5661e793f31daffcf1a9ad33e9bd710ef05",
+    "candidate_body_matches_original": true,
+    "template_resource_paths": "PASS"
+  },
+  "not_executed": [
+    "Natural trigger A/B or trigger-rate measurement",
+    "Official target-runtime skills-ref validation",
+    "Blind baseline comparison or downstream second-order evaluation"
+  ]
+}

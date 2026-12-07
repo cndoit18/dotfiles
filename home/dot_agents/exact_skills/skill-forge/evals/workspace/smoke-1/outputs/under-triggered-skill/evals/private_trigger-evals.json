@@ -1,0 +1,79 @@
+{
+  "skill_name": "under-triggered-skill",
+  "version": 1,
+  "runs_per_case": 3,
+  "cases": [
+    {
+      "id": "train-implicit-clean-summary-plot",
+      "query": "这份销售表有些空行和重复记录，帮我清理后按地区汇总销售额，再画个趋势图。",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-explicit-csv-profile",
+      "query": "分析这个 CSV 的列类型和缺失值，生成派生列并输出清洗后的文件。",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-implicit-quality-stats",
+      "query": "帮我看看这份表格的字段质量和异常值，按月份算一下均值。",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-database-etl",
+      "query": "把 MySQL 订单表每天同步到数仓，字段映射和增量清洗规则也帮我配置一下。",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-generic-csv-code",
+      "query": "帮我写一个读取 CSV 的 Python 函数。",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-database-write",
+      "query": "把清洗规则写进 SQL 存储过程，每晚更新生产库的用户表。",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-implicit-survey-chart",
+      "query": "这些问卷记录里不少缺失值，能帮我看看各选项分布并做张对比图吗？",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-tsv-profile",
+      "query": "帮忙检查这份 tab 分隔文件的字段类型，找出重复项并汇总。",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-implicit-clean-save",
+      "query": "附件里的数据太乱，去重后按月份算平均值，再保存成新文件。",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-airflow-etl",
+      "query": "写一个 Airflow DAG，从 PostgreSQL 抽数据，转换后加载到 ClickHouse。",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-database-migration",
+      "query": "把 Oracle 的表迁移到 Snowflake，并配置每晚增量同步。",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-sql-pipeline",
+      "query": "帮我排期一条实时数据管道，把 Kafka 事件清洗后写入数据湖。",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ]
+}

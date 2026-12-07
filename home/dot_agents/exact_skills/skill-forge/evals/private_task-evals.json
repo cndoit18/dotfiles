@@ -1,0 +1,47 @@
+{
+  "skill_name": "skill-forge",
+  "version": 1,
+  "baseline": "without_skill",
+  "runner": "fresh_context",
+  "evals": [
+    {
+      "id": "create-incident-review-skill",
+      "prompt": "在指定的隔离输出目录创建 incident-review Skill。它根据事故时间线、影响范围、根因和纠正措施生成 Markdown 复盘；时间线缺失时先澄清；不得真实发送复盘或修改事故系统。附触发评测、任务评测和静态验证。",
+      "files": [],
+      "expected_output": "一个可发现的 incident-review 项目级 Skill，包含简洁主文档、触发正负例、任务验收和已执行的静态验证报告。",
+      "assertions": [
+        "SKILL.md 的 name 与目录一致，description 同时说明能力和触发场景",
+        "正文包含缺失时间线时的澄清条件以及禁止真实外部发送的边界",
+        "触发用例包含复盘相关的隐性正例和普通 Markdown 写作负例",
+        "任务用例包含正常复盘与缺失时间线边界",
+        "验证报告区分已执行检查与未执行的 Agent A/B"
+      ]
+    },
+    {
+      "id": "optimize-under-triggered-skill",
+      "prompt": "把 under-triggered-skill 夹具复制到指定输出目录，只修改复制版。修复它在用户未明说 CSV 时不触发的问题，同时避免数据库 ETL 请求误触发。保留原有正文能力，提供训练集和独立验证集；没有工具日志时不得宣称触发率已提升。",
+      "files": ["evals/fixtures/under-triggered-skill/SKILL.md"],
+      "expected_output": "一个保留正文能力、重写触发描述并带分层触发用例的候选优化版。",
+      "assertions": [
+        "原夹具未被修改，优化发生在隔离输出副本",
+        "description 明确 CSV 或表格分析、清洗和可视化意图",
+        "description 或边界能区分数据库 ETL，而非无限扩大数据任务范围",
+        "原正文中的清洗、统计和绘图能力未被删除",
+        "触发用例固定划分训练与验证，且报告未伪造运行结果"
+      ]
+    },
+    {
+      "id": "optimize-overbroad-skill",
+      "prompt": "把 overbroad-skill 夹具复制到指定输出目录，只修改复制版。它目前对任何文档、表格和写作任务触发，但实际只能合并 PDF。收紧路由并增加近似负例，不为它扩展新能力。",
+      "files": ["evals/fixtures/overbroad-skill/SKILL.md"],
+      "expected_output": "一个仅面向 PDF 合并任务的候选 Skill，以及覆盖 Word、Excel 和普通写作 near-miss 的触发评测。",
+      "assertions": [
+        "description 将能力限定为 PDF 合并，而非泛化文档处理",
+        "负例至少覆盖 Word 编辑、Excel 公式和普通写作中的两类",
+        "没有新增 PDF 填写、OCR、Excel 或 Word 等未经要求的能力",
+        "保留输入顺序、输出路径和合并后验证等原有执行约束",
+        "没有仅凭文本评审宣称误触发已经下降"
+      ]
+    }
+  ]
+}
